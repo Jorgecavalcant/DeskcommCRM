@@ -1,4 +1,5 @@
 import Link from "next/link";
+import localFont from "next/font/local";
 
 import { EntrarComGoogle } from "@/components/auth/EntrarComGoogle";
 import { LoginForm } from "@/components/auth/LoginForm";
@@ -8,6 +9,13 @@ import { createClient } from "@/lib/supabase/server";
 import { idiomaDoVisitante } from "@/lib/i18n/idiomaAnonimo";
 import { traduzir } from "@/lib/i18n/dicionario";
 import { tituloDaTelaPublica } from "@/lib/i18n/titulo-da-tela-publica";
+
+const interFala42 = localFont({
+  src: "./inter.woff2",
+  preload: false,
+  weight: "400 650",
+  display: "swap",
+});
 
 // A aba no idioma do visitante, como o corpo (`lib/i18n/titulo-da-tela-publica.ts`).
 export const generateMetadata = () => tituloDaTelaPublica((t) => t("Entrar"));
@@ -38,7 +46,36 @@ export default async function LoginPage({
     <div className="space-y-6">
       <div className="space-y-1.5 text-center">
         <h1 className="text-2xl font-semibold tracking-tight">{t("Entrar")}</h1>
-        <p className="text-sm text-muted-foreground">{marca.nome}</p>
+        {marca.nome === "Fala42" ? (
+          /* Fala42 custom */
+          /* eslint-disable-next-line @next/next/no-html-link-for-pages -- A landing em / é servida fora do app Next.js. */
+          <a
+            href="/"
+            referrerPolicy="no-referrer"
+            aria-label={t("Voltar para o site Fala42")}
+            className="mx-auto flex min-h-11 w-fit items-center gap-2 rounded-sm px-2 text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 36 36"
+              className="size-7 shrink-0"
+              fill="none"
+            >
+              <path
+                fill="currentColor"
+                d="M8 7h26l-4 7H18l-3 5h12l-4 7H11l-3 5H2z"
+              />
+              <path fill="#cbd8a9" d="m28 20 6 3-10 8 3-6z" />
+            </svg>
+            <span
+              className={`${interFala42.className} text-[1.12rem] font-[650] tracking-[-0.035em] hover:underline hover:underline-offset-4`}
+            >
+              Fala42
+            </span>
+          </a>
+        ) : (
+          <p className="text-sm text-muted-foreground">{marca.nome}</p>
+        )}
       </div>
       {reset === "success" && (
         <div
